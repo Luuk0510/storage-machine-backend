@@ -48,3 +48,11 @@ let encoderProductsOverview : Encoder<ProductsOverview> = fun productsOverview -
                 "total", Encode.int quantity
             ]
     ]
+
+let decoderBin : Decoder<Bin> =
+    Decode.object (fun get ->
+        {
+            Identifier = get.Required.Field "binIdentifier" decoderBinIdentifier
+            Content = get.Optional.Field "content" decoderPartNumber
+        }
+    )

@@ -18,4 +18,11 @@ let stockPersistence = { new IStockDataAccess with
         )
         |> Set.toList
 
+    member this.StoreBin bin =
+        SimulatedDatabase.storeBin bin
+        |> Result.mapError (fun error ->
+            match error with
+            | SimulatedDatabase.BinAlreadyStored -> StockError.BinAlreadyStored
+        )
+
 }

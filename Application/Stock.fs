@@ -5,8 +5,8 @@ open StorageMachine
 open Bin
 open Stock
 
-//type StockError =
-    //| BinAlreadyStored
+type StockError =
+    | BinAlreadyStored
 
 /// Defines data access operations for stock functionality.
 type IStockDataAccess =
@@ -14,7 +14,7 @@ type IStockDataAccess =
     /// Retrieve all bins currently stored in the Storage Machine.
     abstract RetrieveAllBins : unit -> List<Bin>
 
-    //abstract StoreBin : Bin -> Result<unit, StockError>
+    abstract StoreBin : Bin -> Result<unit, StockError>
 
 
 /// An overview of all bins currently stored in the Storage Machine.
@@ -45,3 +45,7 @@ let productsInStock (dataAccess : IStockDataAccess) : ProductsOverview =
     quantities
     |> Map.toSeq
     |> Set.ofSeq    
+
+
+let storeBin (dataAccess: IStockDataAccess) (bin: Bin) : Result<unit, StockError> =
+    dataAccess.StoreBin bin
